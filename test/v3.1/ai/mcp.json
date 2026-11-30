@@ -624,6 +624,64 @@
         ]
       },
       "valid": false
+    },
+    {
+      "description": "Tool with TOON text encoding",
+      "data": {
+        "servers": [
+          {
+            "name": "story-tracker-tools",
+            "title": "Story tracker tools",
+            "version": "0.2.1",
+            "tools": [
+              {
+                "name": "story-list",
+                "title": "Story list",
+                "description": "Get a list of open stories in tracker matching a search query",
+                "text_encoding": "toon",
+                "workflow": {
+                  "endpoint": "/__mcp/story-list",
+                  "backend": [
+                    {
+                      "url_pattern": "/api/v3/search/stories"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "Tool with an unknown text encoding",
+      "data": {
+        "servers": [
+          {
+            "name": "story-tracker-tools",
+            "title": "Story tracker tools",
+            "version": "0.2.1",
+            "tools": [
+              {
+                "name": "story-list",
+                "title": "Story list",
+                "description": "Get a list of open stories in tracker matching a search query",
+                "text_encoding": "yaml",
+                "workflow": {
+                  "endpoint": "/__mcp/story-list",
+                  "backend": [
+                    {
+                      "url_pattern": "/api/v3/search/stories"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "valid": false
     }
   ]
 }
