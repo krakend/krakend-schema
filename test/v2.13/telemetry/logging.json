@@ -1,0 +1,22 @@
+{
+  "description": "Logging test",
+  "target": "https://www.krakend.io/schema/v2.13/telemetry/logging.json",
+  "tests": [
+    {
+      "description": "Access log in the Apache HTTPd Combined format",
+      "valid": true,
+      "data": {
+        "level": "INFO",
+        "access_log_format": "httpdCombined"
+      }
+    },
+    {
+      "description": "Access log with an unknown predefined format",
+      "valid": false,
+      "data": {
+        "level": "INFO",
+        "access_log_format": "httpdCombine"
+      }
+    }
+  ]
+}

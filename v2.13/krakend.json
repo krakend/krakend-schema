@@ -9207,7 +9207,7 @@
             "",
             "default",
             "httpdCommon",
-            "httpdCombine",
+            "httpdCombined",
             "json",
             "custom"
           ]
