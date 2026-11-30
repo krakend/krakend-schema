@@ -1,0 +1,29 @@
+{
+  "description": "Basic authentication test",
+  "target": "https://www.krakend.io/schema/v3.1/auth/basic.json",
+  "tests": [
+    {
+      "description": "Users and realm",
+      "valid": true,
+      "data": {
+        "htpasswd_path": "/path/to/.htpasswd",
+        "realm": "Restricted area",
+        "users": {
+          "admin": "$2y$05$HpdPmv2Z3h3skMCVaf/CEep/UUBuhZ"
+        }
+      }
+    },
+    {
+      "description": "Empty object that inherits the service settings",
+      "valid": true,
+      "data": {}
+    },
+    {
+      "description": "Realm that is not a string",
+      "valid": false,
+      "data": {
+        "realm": true
+      }
+    }
+  ]
+}
