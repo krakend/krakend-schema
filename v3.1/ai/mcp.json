@@ -125,6 +125,12 @@
                   "default": "text",
                   "enum": [ "text", "audio", "image", "binary" ]
                 },
+                "text_encoding": {
+                  "title": "Text encoding",
+                  "description": "The format of the text content that a `text` tool sends to the AI client. With `toon`, the backend data is written in Token-Oriented Object Notation, which takes fewer tokens than JSON, above all with arrays of records. The structured content stays JSON. Tools of other types ignore it.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/mcp-server/",
+                  "default": "json",
+                  "enum": [ "json", "toon" ]
+                },
                 "annotations": {
                   "title": "Tool Annotations",
                   "description": "Optional behavioral hints about this tool, so AI clients can decide how to use it. These are hints only and are not guaranteed to be enforced.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/mcp-server/",
