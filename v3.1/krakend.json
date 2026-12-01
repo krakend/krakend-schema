@@ -7614,7 +7614,7 @@
           "additionalProperties": false
         },
         "auth/basic": {
-          "description": "Enterprise only. Validates the access to the endpoint using [Basic Authentication](https://www.krakend.io/docs/enterprise/authentication/basic-authentication/).",
+          "description": "Validates the access to the endpoint using [Basic Authentication](https://www.krakend.io/docs/authentication/basic-authentication/).",
           "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1auth~1basic.json",
           "type": "object"
         },
