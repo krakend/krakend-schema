@@ -11790,8 +11790,8 @@
           "type": "string"
         },
         "skip_metrics": {
-          "title": "Skip Metrics",
-          "description": "Enterprise only. The metrics you don't want to report, across all exporters and endpoints. Write the OpenTelemetry metric name (with dots, as in `http.server.duration`), not the name Prometheus displays. Each entry is an exact metric name, a prefix ending in `.*` that drops every metric under it (`krakend.*`), or a single `*` that drops all metrics. A `*` anywhere else is a literal character, so `http.client.req*` matches nothing. Matching is case sensitive.\n\nSee: https://www.krakend.io/docs/enterprise/telemetry/opentelemetry-metric-filtering/",
+          "title": "Skip metrics",
+          "description": "Enterprise only. The metrics you don't want to report, across all exporters, endpoints and backends. Write the OpenTelemetry metric name (with dots, as in `http.server.duration`), not the name Prometheus displays. Each entry is an exact metric name, a prefix ending in `.*` that drops every metric under it (`krakend.*`), or a single `*` that drops all metrics. A `*` anywhere else is a literal character, so `http.client.req*` matches nothing. Matching is case sensitive.\n\nSee: https://www.krakend.io/docs/enterprise/telemetry/opentelemetry-metric-filtering/",
           "examples": [
             [ "krakend.*", "http.server.duration" ]
           ],
