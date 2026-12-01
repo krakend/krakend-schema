@@ -566,6 +566,18 @@
       "description": "The version you are deploying, this can be useful for deployment tracking.\n\nSee: https://www.krakend.io/docs/telemetry/opentelemetry/",
       "type": "string"
     },
+    "skip_metrics": {
+      "title": "Skip metrics",
+      "description": "Enterprise only. The metrics you don't want to report, across all exporters, endpoints and backends. Write the OpenTelemetry metric name (with dots, as in `http.server.duration`), not the name Prometheus displays. Each entry is an exact metric name, a prefix ending in `.*` that drops every metric under it (`krakend.*`), or a single `*` that drops all metrics. A `*` anywhere else is a literal character, so `http.client.req*` matches nothing. Matching is case sensitive.\n\nSee: https://www.krakend.io/docs/enterprise/telemetry/opentelemetry-metric-filtering/",
+      "examples": [
+        [ "krakend.*", "http.server.duration" ]
+      ],
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "skip_paths": {
       "title": "Skip Paths",
       "description": "The paths you don't want to report. Use the literal value used in the `endpoint` definition, including any `{placeholders}`. In the `global` layer, this attribute works only on metrics, because traces are initiated before there is an endpoint to match against. If you do not want any path skipped, just add an array with an empty string `[\"\"]`.\n\nSee: https://www.krakend.io/docs/telemetry/opentelemetry/",

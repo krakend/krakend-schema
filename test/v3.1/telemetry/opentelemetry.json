@@ -121,6 +121,57 @@
                     "/foo/{bar}"
                 ]
             }
+        },
+        {
+            "description": "Skip metrics by name, prefix and everything",
+            "valid": true,
+            "data": {
+                "exporters": {
+                    "prometheus": [
+                        {
+                            "name": "prom",
+                            "port": 9091
+                        }
+                    ]
+                },
+                "skip_metrics": [
+                    "krakend.*",
+                    "http.server.duration",
+                    "*"
+                ]
+            }
+        },
+        {
+            "description": "Skip metrics as a string",
+            "valid": false,
+            "data": {
+                "exporters": {
+                    "prometheus": [
+                        {
+                            "name": "prom",
+                            "port": 9091
+                        }
+                    ]
+                },
+                "skip_metrics": "krakend.*"
+            }
+        },
+        {
+            "description": "Skip metrics with non-string entries",
+            "valid": false,
+            "data": {
+                "exporters": {
+                    "prometheus": [
+                        {
+                            "name": "prom",
+                            "port": 9091
+                        }
+                    ]
+                },
+                "skip_metrics": [
+                    1
+                ]
+            }
         }
     ]
 }
