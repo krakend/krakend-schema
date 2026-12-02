@@ -41,6 +41,9 @@
     "documentation/postman": {
       "$ref": "documentation/postman.json"
     },
+    "governance/event-recorders": {
+      "$ref": "governance/event-recorders.json"
+    },
     "governance/processors": {
       "$ref": "governance/processors.json"
     },

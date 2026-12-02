@@ -1,0 +1,47 @@
+{
+    "description": "Async agent with the memory driver",
+    "target": "https://www.krakend.io/schema/v3.1/krakend.json",
+    "tests": [
+        {
+            "description": "Memory recorder consumed by a memory agent",
+            "data": {
+                "version": 4,
+                "extra_config": {
+                    "governance/event-recorders": {
+                        "recorders": [
+                            { "name": "events-mem", "type": "mem", "config": { "topic": "gateway-events" } }
+                        ]
+                    }
+                },
+                "async_agent": [
+                    {
+                        "name": "gateway-events-sink",
+                        "consumer": { "topic": "gateway-events", "workers": 1, "timeout": "2s" },
+                        "backend": [
+                            { "host": [ "http://localhost:9099" ], "url_pattern": "/sink", "method": "POST" }
+                        ],
+                        "extra_config": { "async/mem": {} }
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Memory driver with options",
+            "data": {
+                "version": 4,
+                "async_agent": [
+                    {
+                        "name": "gateway-events-sink",
+                        "consumer": { "topic": "gateway-events" },
+                        "backend": [
+                            { "host": [ "http://localhost:9099" ], "url_pattern": "/sink" }
+                        ],
+                        "extra_config": { "async/mem": { "topic": "gateway-events" } }
+                    }
+                ]
+            },
+            "valid": false
+        }
+    ]
+}

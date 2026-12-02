@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://www.krakend.io/schema/v3.1/governance/event-recorders.json",
+  "title": "Event Recorders",
+  "description": "Enterprise only. Declares the recorders that publish the events of KrakenD components to Kafka or to an in-memory topic.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+  "type": "object",
+  "required": [ "recorders" ],
+  "properties": {
+    "recorders": {
+      "title": "Recorders",
+      "description": "The list of event recorders. Components send their events through a recorder when you set its `name` in their `event_recorder` attribute.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "kafka"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "config": {
+                  "$ref": "#/$defs/kafka"
+                }
+              }
+            }
+          }
+        ],
+        "if": {
+          "properties": {
+            "type": {
+              "const": "mem"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "config": {
+              "$ref": "#/$defs/mem"
+            }
+          }
+        },
+        "required": [ "name", "type", "config" ],
+        "properties": {
+          "buffer_size": {
+            "title": "Buffer size",
+            "description": "Only for the `kafka` type. The maximum number of events waiting to be sent to Kafka. When the buffer is full, KrakenD drops the new events and logs a warning every minute with the number of dropped events. Must be greater than zero.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+            "examples": [ 1024 ],
+            "default": 256,
+            "type": "integer",
+            "minimum": 1
+          },
+          "config": {
+            "title": "Recorder configuration",
+            "description": "The settings of the recorder, which depend on its `type`. The `kafka` type needs the `topic` and the `cluster` connection, and accepts `producer` options. The `mem` type needs the `topic` only.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "description": "The unique name of the recorder. Components reference it, case sensitive, in their `event_recorder` attribute.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+            "examples": [ "kafka-events" ],
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "description": "Where the recorder publishes the events: `kafka` writes them to a Kafka topic, keeping their order and delivering the pending ones on shutdown. `mem` publishes them to an in-memory topic that an async agent with the `async/mem` driver consumes, without order guarantees, for development and testing.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+            "enum": [ "kafka", "mem" ]
+          }
+        },
+        "patternProperties": {
+          "^[@$_#]": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^[@$_#]": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "kafka": {
+      "title": "Kafka recorder",
+      "type": "object",
+      "required": [ "topic", "cluster" ],
+      "properties": {
+        "cluster": {
+          "title": "Cluster connection details",
+          "description": "Settings to establish the connection to the Kafka cluster.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+          "$ref": "../messaging/kafka/cluster.json",
+          "type": "object"
+        },
+        "producer": {
+          "title": "Producer options",
+          "description": "Details about how to write to the topic. KrakenD ignores `required_acks` and always waits for all in-sync replicas. The producer is idempotent by default, so keep `retry_max` at 1 or more, or the recorder fails to start.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+          "$ref": "../messaging/kafka/producer.json",
+          "type": "object"
+        },
+        "topic": {
+          "title": "Topic",
+          "description": "The Kafka topic where KrakenD writes the events.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+          "examples": [ "krakend-events" ],
+          "type": "string",
+          "@sensitive": 3
+        }
+      },
+      "patternProperties": {
+        "^[@$_#]": true
+      },
+      "additionalProperties": false
+    },
+    "mem": {
+      "title": "Memory recorder",
+      "type": "object",
+      "required": [ "topic" ],
+      "properties": {
+        "topic": {
+          "title": "Topic",
+          "description": "The name of the in-memory topic where KrakenD publishes the events. An async agent with the `async/mem` driver consumes it when its `consumer.topic` has the same value.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+          "examples": [ "gateway-events" ],
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^[@$_#]": true
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -6,6 +6,12 @@
   "type": "object",
   "required": [ "interval", "timeout", "max_errors", "valid_status_codes" ],
   "properties": {
+    "event_recorder": {
+      "title": "Event recorder",
+      "description": "Enterprise only. The name of a recorder declared in `governance/event-recorders` that publishes the errors and state changes of this circuit breaker as events. When the recorder does not exist, KrakenD logs an error and the circuit breaker works without events.\n\nSee: https://www.krakend.io/docs/enterprise/backends/circuit-breaker/#circuit-breaker-events",
+      "examples": [ "kafka-events" ],
+      "type": "string"
+    },
     "interval": {
       "title": "Interval",
       "description": "Time window where the errors count, in seconds.\n\nSee: https://www.krakend.io/docs/enterprise/backends/http-circuit-breaker/",

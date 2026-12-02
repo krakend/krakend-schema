@@ -90,6 +90,9 @@
           },
           {
             "required": [ "async/kafka" ]
+          },
+          {
+            "required": [ "async/mem" ]
           }
         ],
         "properties": {
@@ -102,6 +105,15 @@
             "title": "Kafka driver",
             "description": "config details to consume from kafka topics",
             "$ref": "messaging/kafka/async_reader.json"
+          },
+          "async/mem": {
+            "title": "Memory driver",
+            "description": "Enterprise only. Consumes the in-memory topic of a `mem` event recorder, set in the agent's `consumer.topic`. It takes no options, declare it as an empty object.\n\nSee: https://www.krakend.io/docs/enterprise/async/memory/",
+            "type": "object",
+            "patternProperties": {
+              "^[@$_#]": true
+            },
+            "additionalProperties": false
           }
         }
       },

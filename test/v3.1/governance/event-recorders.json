@@ -1,0 +1,101 @@
+{
+    "description": "Service level event recorders declaration",
+    "target": "https://www.krakend.io/schema/v3.1/governance/event-recorders.json",
+    "tests": [
+        {
+            "description": "Kafka and memory recorders",
+            "data": {
+                "recorders": [
+                    {
+                        "name": "kafka-events",
+                        "type": "kafka",
+                        "buffer_size": 1024,
+                        "config": {
+                            "topic": "krakend-events",
+                            "cluster": {
+                                "brokers": [ "kafka:9092" ],
+                                "client_id": "krakend-events"
+                            },
+                            "producer": {
+                                "compression_codec": "zstd"
+                            }
+                        }
+                    },
+                    {
+                        "name": "events-mem",
+                        "type": "mem",
+                        "config": {
+                            "topic": "gateway-events"
+                        }
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Missing recorders",
+            "data": {},
+            "valid": false
+        },
+        {
+            "description": "Unknown recorder type",
+            "data": {
+                "recorders": [
+                    { "name": "bad", "type": "nats", "config": { "topic": "events" } }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Kafka recorder without cluster",
+            "data": {
+                "recorders": [
+                    { "name": "kafka-events", "type": "kafka", "config": { "topic": "krakend-events" } }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Memory recorder with kafka options",
+            "data": {
+                "recorders": [
+                    {
+                        "name": "events-mem",
+                        "type": "mem",
+                        "config": {
+                            "topic": "gateway-events",
+                            "cluster": { "brokers": [ "kafka:9092" ] }
+                        }
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Memory recorder without topic",
+            "data": {
+                "recorders": [
+                    { "name": "events-mem", "type": "mem", "config": {} }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Zero buffer size",
+            "data": {
+                "recorders": [
+                    {
+                        "name": "kafka-events",
+                        "type": "kafka",
+                        "buffer_size": 0,
+                        "config": {
+                            "topic": "krakend-events",
+                            "cluster": { "brokers": [ "kafka:9092" ] }
+                        }
+                    }
+                ]
+            },
+            "valid": false
+        }
+    ]
+}
