@@ -353,6 +353,20 @@
       "valid": false
     },
     {
+      "description": "Region with an empty model",
+      "data": {
+        "providers": [
+          {
+            "name": "bedrock-us",
+            "provider": "bedrock",
+            "region": "us-west-2",
+            "model": ""
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
       "description": "Region on a provider that does not support it",
       "data": {
         "providers": [

@@ -319,6 +319,7 @@
                   "default": "qwen3.8-flash"
                 },
                 "region": {
+                  "examples": [ "us-east-1" ],
                   "default": "ap-southeast-1"
                 },
                 "variables": {
@@ -372,6 +373,9 @@
               "properties": {
                 "provider": {
                   "enum": [ "bedrock", "alibaba" ]
+                },
+                "model": {
+                  "minLength": 1
                 }
               }
             }
