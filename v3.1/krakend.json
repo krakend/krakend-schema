@@ -5834,16 +5834,41 @@
               "type": {
                 "title": "Type",
                 "description": "The type of data according to the OpenAPI spec",
-                "examples": [ "string" ],
-                "default": "string",
-                "enum": [
-                  "integer",
+                "examples": [
                   "string",
-                  "boolean",
-                  "object",
-                  "array",
-                  "float",
-                  "date-time"
+                  [ "string", "null" ]
+                ],
+                "default": "string",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "integer",
+                      "string",
+                      "boolean",
+                      "object",
+                      "array",
+                      "float",
+                      "date-time",
+                      "null"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "integer",
+                        "string",
+                        "boolean",
+                        "object",
+                        "array",
+                        "float",
+                        "date-time",
+                        "null"
+                      ]
+                    }
+                  }
                 ]
               },
               "enum": {
@@ -5886,6 +5911,44 @@
                 "description": "The name of a parameter declared in the service-level `components_parameters`, without the `#/components/parameters/` prefix. When you set `ref`, the `name` is not needed.",
                 "examples": [ "PageParam" ],
                 "type": "string"
+              },
+              "format": {
+                "title": "Format",
+                "description": "The extending format for the previously defined type. If the type is `number` or `string`, you can apply one of the available formats. The linter does not check that the format matches the type.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+                "enum": [
+                  "int32",
+                  "int64",
+                  "float",
+                  "double",
+                  "date",
+                  "date-time",
+                  "byte",
+                  "uuid",
+                  ""
+                ]
+              },
+              "example": {
+                "title": "Example",
+                "description": "An example value for this header.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+                "type": [
+                  "string",
+                  "object",
+                  "array",
+                  "boolean",
+                  "integer",
+                  "null",
+                  "number"
+                ]
+              },
+              "examples": {
+                "title": "Examples",
+                "description": "Multiple example values for this parameter, where each key is the name of the example.",
+                "type": "object",
+                "patternProperties": {
+                  "^.*$": {
+                    "type": [ "string", "number", "boolean", "array", "object" ]
+                  }
+                }
               }
             },
             "patternProperties": {
@@ -5942,17 +6005,43 @@
               "type": {
                 "title": "Type",
                 "description": "The type of data according to the OpenAPI spec",
-                "examples": [ "string" ],
-                "default": "string",
-                "enum": [
-                  "integer",
-                  "number",
+                "examples": [
                   "string",
-                  "boolean",
-                  "object",
-                  "array",
-                  "float",
-                  "date-time"
+                  [ "string", "null" ]
+                ],
+                "default": "string",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "integer",
+                      "number",
+                      "string",
+                      "boolean",
+                      "object",
+                      "array",
+                      "float",
+                      "date-time",
+                      "null"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "integer",
+                        "number",
+                        "string",
+                        "boolean",
+                        "object",
+                        "array",
+                        "float",
+                        "date-time",
+                        "null"
+                      ]
+                    }
+                  }
                 ]
               },
               "enum": {
@@ -6056,15 +6145,38 @@
                 "title": "Type",
                 "description": "The type of data according to the OpenAPI spec",
                 "default": "string",
-                "enum": [
-                  "integer",
-                  "number",
-                  "string",
-                  "boolean",
-                  "object",
-                  "array",
-                  "float",
-                  "date-time"
+                "anyOf": [
+                  {
+                    "enum": [
+                      "integer",
+                      "number",
+                      "string",
+                      "boolean",
+                      "object",
+                      "array",
+                      "float",
+                      "date-time",
+                      "null"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "integer",
+                        "number",
+                        "string",
+                        "boolean",
+                        "object",
+                        "array",
+                        "float",
+                        "date-time",
+                        "null"
+                      ]
+                    }
+                  }
                 ]
               },
               "enum": {
@@ -6132,6 +6244,16 @@
                 "description": "The name of a parameter declared in the service-level `components_parameters`, without the `#/components/parameters/` prefix. When you set `ref`, the `name` is not needed.",
                 "examples": [ "PageParam" ],
                 "type": "string"
+              },
+              "examples": {
+                "title": "Examples",
+                "description": "Multiple example values for this parameter, where each key is the name of the example.",
+                "type": "object",
+                "patternProperties": {
+                  "^.*$": {
+                    "type": [ "string", "number", "boolean", "array", "object" ]
+                  }
+                }
               }
             },
             "patternProperties": {
@@ -7427,6 +7549,25 @@
       },
       "additionalProperties": false
     },
+    "https://www.krakend.io/schema/v3.1/validation/openapi.json": {
+      "$schema": "https://json-schema.org/draft/2019-09/schema",
+      "title": "OpenAPI request validation",
+      "description": "Enterprise only. Validates the request body against the JSON schema of the endpoint's OpenAPI documentation: the `example_schema` or the `ref` to a `components_schemas` entry of the `request_definition` item with a JSON content type (`application/json` or `*+json`). The endpoint needs `documentation/openapi`, and the service-level `documentation/openapi` when using `ref`. Enabling it without a JSON schema to validate against is a configuration error for the endpoint. Requests with an empty, malformed or invalid body are rejected with a `400` status code and never reach the backends.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+      "type": "object",
+      "properties": {
+        "validate_request": {
+          "title": "Validate request",
+          "description": "Set to `true` to validate the request body against the JSON schema of the `request_definition`. When `false`, the namespace has no effect.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+          "examples": [ true ],
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "patternProperties": {
+        "^[@$_#]": true
+      },
+      "additionalProperties": false
+    },
     "https://www.krakend.io/schema/v3.1/websocket.json": {
       "$schema": "https://json-schema.org/draft/2019-09/schema",
       "title": "Schema definition for Websockets",
@@ -7842,6 +7983,11 @@
         "validation/json-schema": {
           "title": "Validating the body with the JSON Schema",
           "description": "Apply [automatic validations using a JSON Schema](https://www.krakend.io/docs/endpoints/json-schema/) definition before the content passes to the backends. The json schema component allows you to define validation rules on the body, type definition, or even validate the fields' values.",
+          "type": "object"
+        },
+        "validation/openapi": {
+          "description": "Enterprise only. Validates the request body against the JSON schema documented in the endpoint's `documentation/openapi` `request_definition`.",
+          "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1validation~1openapi.json",
           "type": "object"
         },
         "validation/response-json-schema": {

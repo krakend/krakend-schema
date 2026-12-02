@@ -1,0 +1,192 @@
+{
+    "description": "OpenAPI endpoint documentation",
+    "target": "https://www.krakend.io/schema/v3.1/documentation/openapi-endpoint.json",
+    "tests": [
+        {
+            "description": "Param type as a string",
+            "data": {
+                "param_definition": [
+                    {
+                        "name": "id",
+                        "type": "integer"
+                    }
+                ],
+                "query_definition": [
+                    {
+                        "name": "page",
+                        "type": "number"
+                    }
+                ],
+                "header_definition": [
+                    {
+                        "name": "X-Trace",
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Param type as a list with null",
+            "data": {
+                "param_definition": [
+                    {
+                        "name": "id",
+                        "type": [
+                            "integer"
+                        ]
+                    }
+                ],
+                "query_definition": [
+                    {
+                        "name": "tag",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                ],
+                "header_definition": [
+                    {
+                        "name": "X-Trace",
+                        "type": [
+                            "string",
+                            "integer"
+                        ],
+                        "format": "uuid"
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Legacy type values",
+            "data": {
+                "query_definition": [
+                    {
+                        "name": "since",
+                        "type": "date-time"
+                    },
+                    {
+                        "name": "ratio",
+                        "type": "float"
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Header and query with format and examples, as written by krakend openapi import",
+            "data": {
+                "header_definition": [
+                    {
+                        "name": "X-Trace",
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "7d3e",
+                        "examples": {
+                            "one": "7d3e"
+                        }
+                    }
+                ],
+                "query_definition": [
+                    {
+                        "name": "page",
+                        "type": "integer",
+                        "example": 1,
+                        "examples": {
+                            "first": 1,
+                            "second": 2
+                        }
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Unknown type",
+            "data": {
+                "query_definition": [
+                    {
+                        "name": "tag",
+                        "type": "text"
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Unknown type inside a list",
+            "data": {
+                "header_definition": [
+                    {
+                        "name": "X-Trace",
+                        "type": [
+                            "string",
+                            "text"
+                        ]
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Empty list of types",
+            "data": {
+                "param_definition": [
+                    {
+                        "name": "id",
+                        "type": []
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Repeated types",
+            "data": {
+                "query_definition": [
+                    {
+                        "name": "tag",
+                        "type": [
+                            "string",
+                            "string"
+                        ]
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Request definition with a 3.1 schema and a ref",
+            "data": {
+                "request_definition": [
+                    {
+                        "content_type": "application/json",
+                        "example_schema": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "quantity": {
+                                    "type": "integer",
+                                    "exclusiveMinimum": 0
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "content_type": "application/vnd.api+json",
+                        "ref": "Order"
+                    }
+                ]
+            },
+            "valid": true
+        }
+    ]
+}

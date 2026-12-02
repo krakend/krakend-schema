@@ -86,16 +86,41 @@
           "type": {
             "title": "Type",
             "description": "The type of data according to the OpenAPI spec",
-            "examples": [ "string" ],
-            "default": "string",
-            "enum": [
-              "integer",
+            "examples": [
               "string",
-              "boolean",
-              "object",
-              "array",
-              "float",
-              "date-time"
+              [ "string", "null" ]
+            ],
+            "default": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "integer",
+                  "string",
+                  "boolean",
+                  "object",
+                  "array",
+                  "float",
+                  "date-time",
+                  "null"
+                ]
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "integer",
+                    "string",
+                    "boolean",
+                    "object",
+                    "array",
+                    "float",
+                    "date-time",
+                    "null"
+                  ]
+                }
+              }
             ]
           },
           "enum": {
@@ -138,6 +163,44 @@
             "description": "The name of a parameter declared in the service-level `components_parameters`, without the `#/components/parameters/` prefix. When you set `ref`, the `name` is not needed.",
             "examples": [ "PageParam" ],
             "type": "string"
+          },
+          "format": {
+            "title": "Format",
+            "description": "The extending format for the previously defined type. If the type is `number` or `string`, you can apply one of the available formats. The linter does not check that the format matches the type.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+            "enum": [
+              "int32",
+              "int64",
+              "float",
+              "double",
+              "date",
+              "date-time",
+              "byte",
+              "uuid",
+              ""
+            ]
+          },
+          "example": {
+            "title": "Example",
+            "description": "An example value for this header.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+            "type": [
+              "string",
+              "object",
+              "array",
+              "boolean",
+              "integer",
+              "null",
+              "number"
+            ]
+          },
+          "examples": {
+            "title": "Examples",
+            "description": "Multiple example values for this parameter, where each key is the name of the example.",
+            "type": "object",
+            "patternProperties": {
+              "^.*$": {
+                "type": [ "string", "number", "boolean", "array", "object" ]
+              }
+            }
           }
         },
         "patternProperties": {
@@ -194,17 +257,43 @@
           "type": {
             "title": "Type",
             "description": "The type of data according to the OpenAPI spec",
-            "examples": [ "string" ],
-            "default": "string",
-            "enum": [
-              "integer",
-              "number",
+            "examples": [
               "string",
-              "boolean",
-              "object",
-              "array",
-              "float",
-              "date-time"
+              [ "string", "null" ]
+            ],
+            "default": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "integer",
+                  "number",
+                  "string",
+                  "boolean",
+                  "object",
+                  "array",
+                  "float",
+                  "date-time",
+                  "null"
+                ]
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "integer",
+                    "number",
+                    "string",
+                    "boolean",
+                    "object",
+                    "array",
+                    "float",
+                    "date-time",
+                    "null"
+                  ]
+                }
+              }
             ]
           },
           "enum": {
@@ -308,15 +397,38 @@
             "title": "Type",
             "description": "The type of data according to the OpenAPI spec",
             "default": "string",
-            "enum": [
-              "integer",
-              "number",
-              "string",
-              "boolean",
-              "object",
-              "array",
-              "float",
-              "date-time"
+            "anyOf": [
+              {
+                "enum": [
+                  "integer",
+                  "number",
+                  "string",
+                  "boolean",
+                  "object",
+                  "array",
+                  "float",
+                  "date-time",
+                  "null"
+                ]
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "integer",
+                    "number",
+                    "string",
+                    "boolean",
+                    "object",
+                    "array",
+                    "float",
+                    "date-time",
+                    "null"
+                  ]
+                }
+              }
             ]
           },
           "enum": {
@@ -384,6 +496,16 @@
             "description": "The name of a parameter declared in the service-level `components_parameters`, without the `#/components/parameters/` prefix. When you set `ref`, the `name` is not needed.",
             "examples": [ "PageParam" ],
             "type": "string"
+          },
+          "examples": {
+            "title": "Examples",
+            "description": "Multiple example values for this parameter, where each key is the name of the example.",
+            "type": "object",
+            "patternProperties": {
+              "^.*$": {
+                "type": [ "string", "number", "boolean", "array", "object" ]
+              }
+            }
           }
         },
         "patternProperties": {

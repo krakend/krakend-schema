@@ -1,0 +1,40 @@
+{
+    "description": "OpenAPI request validation",
+    "target": "https://www.krakend.io/schema/v3.1/validation/openapi.json",
+    "tests": [
+        {
+            "description": "Request validation enabled",
+            "data": {
+                "validate_request": true
+            },
+            "valid": true
+        },
+        {
+            "description": "Empty object",
+            "data": {},
+            "valid": true
+        },
+        {
+            "description": "Comment keys allowed",
+            "data": {
+                "@comment": "validate the body with the openapi schema",
+                "validate_request": false
+            },
+            "valid": true
+        },
+        {
+            "description": "Non boolean validate_request",
+            "data": {
+                "validate_request": "true"
+            },
+            "valid": false
+        },
+        {
+            "description": "Unknown property",
+            "data": {
+                "validate_response": true
+            },
+            "valid": false
+        }
+    ]
+}
