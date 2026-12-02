@@ -20,8 +20,7 @@
                 "header_definition": [
                     {
                         "name": "X-Trace",
-                        "type": "string",
-                        "format": "uuid"
+                        "type": "string"
                     }
                 ]
             },
@@ -52,9 +51,8 @@
                         "name": "X-Trace",
                         "type": [
                             "string",
-                            "integer"
-                        ],
-                        "format": "uuid"
+                            "null"
+                        ]
                     }
                 ]
             },
@@ -77,7 +75,7 @@
             "valid": true
         },
         {
-            "description": "Header and query with format and examples, as written by krakend openapi import",
+            "description": "Header and query with format, example and Example Objects",
             "data": {
                 "header_definition": [
                     {
@@ -86,7 +84,10 @@
                         "format": "uuid",
                         "example": "7d3e",
                         "examples": {
-                            "one": "7d3e"
+                            "one": {
+                                "summary": "A trace id",
+                                "value": "7d3e"
+                            }
                         }
                     }
                 ],
@@ -96,13 +97,60 @@
                         "type": "integer",
                         "example": 1,
                         "examples": {
-                            "first": 1,
-                            "second": 2
+                            "first": {
+                                "value": 1
+                            },
+                            "remote": {
+                                "externalValue": "https://example.com/page.json"
+                            }
                         }
                     }
                 ]
             },
             "valid": true
+        },
+        {
+            "description": "Header format not in the common list",
+            "data": {
+                "header_definition": [
+                    {
+                        "name": "X-Email",
+                        "type": "string",
+                        "format": "email"
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Header examples with a raw value",
+            "data": {
+                "header_definition": [
+                    {
+                        "name": "X-Trace",
+                        "examples": {
+                            "one": "7d3e"
+                        }
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Query examples with unknown keys",
+            "data": {
+                "query_definition": [
+                    {
+                        "name": "page",
+                        "examples": {
+                            "first": {
+                                "val": 1
+                            }
+                        }
+                    }
+                ]
+            },
+            "valid": false
         },
         {
             "description": "Unknown type",

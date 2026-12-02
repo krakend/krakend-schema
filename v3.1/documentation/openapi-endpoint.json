@@ -95,6 +95,7 @@
               {
                 "enum": [
                   "integer",
+                  "number",
                   "string",
                   "boolean",
                   "object",
@@ -111,6 +112,7 @@
                 "items": {
                   "enum": [
                     "integer",
+                    "number",
                     "string",
                     "boolean",
                     "object",
@@ -166,8 +168,8 @@
           },
           "format": {
             "title": "Format",
-            "description": "The extending format for the previously defined type. If the type is `number` or `string`, you can apply one of the available formats. The linter does not check that the format matches the type.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
-            "enum": [
+            "description": "The extending format for the previously defined type, e.g., `uuid` or `email`. The value is passed as is to the generated spec.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+            "examples": [
               "int32",
               "int64",
               "float",
@@ -176,8 +178,9 @@
               "date-time",
               "byte",
               "uuid",
-              ""
-            ]
+              "email"
+            ],
+            "type": "string"
           },
           "example": {
             "title": "Example",
@@ -194,12 +197,44 @@
           },
           "examples": {
             "title": "Examples",
-            "description": "Multiple example values for this parameter, where each key is the name of the example.",
-            "type": "object",
-            "patternProperties": {
-              "^.*$": {
-                "type": [ "string", "number", "boolean", "array", "object" ]
+            "description": "Multiple examples for this header, where each key is the name of the example and each value an OpenAPI Example Object with `summary`, `description`, and `value` or `externalValue`.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+            "examples": [
+              {
+                "first": {
+                  "summary": "A sample value",
+                  "value": "foo"
+                }
               }
+            ],
+            "type": "object",
+            "additionalProperties": {
+              "title": "Example",
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "title": "Summary",
+                  "description": "A short description of the example.",
+                  "type": "string"
+                },
+                "description": {
+                  "title": "Description",
+                  "description": "A long description of the example.",
+                  "type": "string"
+                },
+                "value": {
+                  "title": "Value",
+                  "description": "The example value."
+                },
+                "externalValue": {
+                  "title": "External value",
+                  "description": "A URL that points to the example value.",
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^x-": true
+              },
+              "additionalProperties": false
             }
           }
         },
@@ -499,12 +534,44 @@
           },
           "examples": {
             "title": "Examples",
-            "description": "Multiple example values for this parameter, where each key is the name of the example.",
-            "type": "object",
-            "patternProperties": {
-              "^.*$": {
-                "type": [ "string", "number", "boolean", "array", "object" ]
+            "description": "Multiple examples for this query string, where each key is the name of the example and each value an OpenAPI Example Object with `summary`, `description`, and `value` or `externalValue`.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+            "examples": [
+              {
+                "first": {
+                  "summary": "A sample value",
+                  "value": "foo"
+                }
               }
+            ],
+            "type": "object",
+            "additionalProperties": {
+              "title": "Example",
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "title": "Summary",
+                  "description": "A short description of the example.",
+                  "type": "string"
+                },
+                "description": {
+                  "title": "Description",
+                  "description": "A long description of the example.",
+                  "type": "string"
+                },
+                "value": {
+                  "title": "Value",
+                  "description": "The example value."
+                },
+                "externalValue": {
+                  "title": "External value",
+                  "description": "A URL that points to the example value.",
+                  "type": "string"
+                }
+              },
+              "patternProperties": {
+                "^x-": true
+              },
+              "additionalProperties": false
             }
           }
         },
