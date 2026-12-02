@@ -9091,7 +9091,7 @@
               },
               "region": {
                 "title": "Region",
-                "description": "The region of the provider, used to build its default endpoint. Only the `bedrock` and `alibaba` providers accept it, and it requires a `model`, because the default model might not exist in other regions. When you also set an `endpoint`, KrakenD uses the `endpoint` and ignores the region.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/provider-inventory/",
+                "description": "The region where the provider serves the model. KrakenD builds the default endpoint of the provider with it. Only the `bedrock` and `alibaba` providers accept it, and it requires a `model`, because the default model might not exist in other regions. When you also set an `endpoint`, KrakenD uses the `endpoint` and ignores the region.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/provider-inventory/",
                 "examples": [ "us-west-2" ],
                 "type": "string",
                 "pattern": "^[a-z0-9-]+$"
