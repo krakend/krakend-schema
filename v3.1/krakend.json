@@ -3774,7 +3774,7 @@
       "properties": {
         "event_recorder": {
           "title": "Event recorder",
-          "description": "Enterprise only. The name of a recorder declared in `governance/event-recorders` that publishes the errors and state changes of this circuit breaker as events. When the recorder does not exist, KrakenD logs an error and the circuit breaker works without events.\n\nSee: https://www.krakend.io/docs/enterprise/backends/circuit-breaker/#circuit-breaker-events",
+          "description": "Enterprise only. The name of a recorder declared in `governance/event-recorders` that publishes the errors and state changes of this circuit breaker as events. When the recorder does not exist, KrakenD logs an error and the circuit breaker works without events.\n\nSee: https://www.krakend.io/docs/enterprise/backends/http-circuit-breaker/#http-circuit-breaker-events",
           "examples": [ "kafka-events" ],
           "type": "string"
         },
@@ -5258,7 +5258,10 @@
               },
               "async/mem": {
                 "title": "Memory driver",
-                "description": "Enterprise only. Consumes the in-memory topic of a `mem` event recorder, set in the agent's `consumer.topic`. It takes no options, declare it as an empty object.\n\nSee: https://www.krakend.io/docs/enterprise/async/memory/",
+                "description": "Enterprise only. Consumes the in-memory topic of a `mem` event recorder. Set the name of that topic in the `consumer.topic` of the agent. The driver takes no options, so declare it as an empty object.\n\nSee: https://www.krakend.io/docs/enterprise/async/memory/",
+                "examples": [
+                  {}
+                ],
                 "type": "object",
                 "patternProperties": {
                   "^[@$_#]": true
@@ -9654,8 +9657,8 @@
     },
     "https://www.krakend.io/schema/v3.1/governance/event-recorders.json": {
       "$schema": "https://json-schema.org/draft/2019-09/schema",
-      "title": "Event Recorders",
-      "description": "Enterprise only. Declares the recorders that publish the events of KrakenD components to Kafka or to an in-memory topic.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+      "title": "Event recorders",
+      "description": "Enterprise only. Declares the recorders that publish the events of KrakenD components, like the circuit breaker, to a Kafka topic or to an in-memory topic.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
       "type": "object",
       "required": [ "recorders" ],
       "properties": {
@@ -9701,7 +9704,7 @@
             "properties": {
               "buffer_size": {
                 "title": "Buffer size",
-                "description": "Only for the `kafka` type. The maximum number of events waiting to be sent to Kafka. When the buffer is full, KrakenD drops the new events and logs a warning every minute with the number of dropped events. Must be greater than zero.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+                "description": "Only for the `kafka` type. The maximum number of events waiting for KrakenD to send them to Kafka. When the buffer is full, KrakenD drops the new events and logs a warning every minute with the number of dropped events.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/#kafka-recorder",
                 "examples": [ 1024 ],
                 "default": 256,
                 "type": "integer",
@@ -9714,13 +9717,13 @@
               },
               "name": {
                 "title": "Name",
-                "description": "The unique name of the recorder. Components reference it, case sensitive, in their `event_recorder` attribute.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+                "description": "The unique name of the recorder. Components reference it in their `event_recorder` attribute, and the match is case sensitive.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
                 "examples": [ "kafka-events" ],
                 "type": "string"
               },
               "type": {
                 "title": "Type",
-                "description": "Where the recorder publishes the events: `kafka` writes them to a Kafka topic, keeping their order and delivering the pending ones on shutdown. `mem` publishes them to an in-memory topic that an async agent with the `async/mem` driver consumes, without order guarantees, for development and testing.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+                "description": "Where the recorder publishes the events. `kafka` writes them to a Kafka topic in order, and delivers the pending ones on shutdown. `mem` publishes them to an in-memory topic that an async agent with the `async/mem` driver consumes. It doesn't guarantee the order, so use it for development and testing.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
                 "enum": [ "kafka", "mem" ]
               }
             },
@@ -9743,19 +9746,19 @@
           "properties": {
             "cluster": {
               "title": "Cluster connection details",
-              "description": "Settings to establish the connection to the Kafka cluster.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+              "description": "The settings to connect to the Kafka cluster, the same ones as in the Kafka publisher.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/#kafka-recorder",
               "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1messaging~1kafka~1cluster.json",
               "type": "object"
             },
             "producer": {
               "title": "Producer options",
-              "description": "Details about how to write to the topic. KrakenD ignores `required_acks` and always waits for all in-sync replicas. The producer is idempotent by default, so keep `retry_max` at 1 or more, or the recorder fails to start.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+              "description": "The options of the producer that writes to the topic. KrakenD ignores `required_acks` and always waits for all in-sync replicas. The producer is idempotent by default, so keep `retry_max` at 1 or more, or the recorder fails to start.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/#kafka-recorder",
               "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1messaging~1kafka~1producer.json",
               "type": "object"
             },
             "topic": {
               "title": "Topic",
-              "description": "The Kafka topic where KrakenD writes the events.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+              "description": "The Kafka topic where KrakenD writes the events.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/#kafka-recorder",
               "examples": [ "krakend-events" ],
               "type": "string",
               "@sensitive": 3
@@ -9773,7 +9776,7 @@
           "properties": {
             "topic": {
               "title": "Topic",
-              "description": "The name of the in-memory topic where KrakenD publishes the events. An async agent with the `async/mem` driver consumes it when its `consumer.topic` has the same value.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/",
+              "description": "The name of the in-memory topic where KrakenD publishes the events. An async agent with the `async/mem` driver consumes it when its `consumer.topic` has the same value.\n\nSee: https://www.krakend.io/docs/enterprise/governance/event-recorders/#memory-recorder",
               "examples": [ "gateway-events" ],
               "type": "string"
             }

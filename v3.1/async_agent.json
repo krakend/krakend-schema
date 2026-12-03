@@ -108,7 +108,10 @@
           },
           "async/mem": {
             "title": "Memory driver",
-            "description": "Enterprise only. Consumes the in-memory topic of a `mem` event recorder, set in the agent's `consumer.topic`. It takes no options, declare it as an empty object.\n\nSee: https://www.krakend.io/docs/enterprise/async/memory/",
+            "description": "Enterprise only. Consumes the in-memory topic of a `mem` event recorder. Set the name of that topic in the `consumer.topic` of the agent. The driver takes no options, so declare it as an empty object.\n\nSee: https://www.krakend.io/docs/enterprise/async/memory/",
+            "examples": [
+              {}
+            ],
             "type": "object",
             "patternProperties": {
               "^[@$_#]": true
