@@ -294,6 +294,105 @@
         ]
       },
       "valid": true
+    },
+    {
+      "description": "Bedrock provider with a region and a model",
+      "data": {
+        "providers": [
+          {
+            "name": "bedrock-us",
+            "provider": "bedrock",
+            "region": "us-west-2",
+            "model": "amazon.nova-lite-v1:0",
+            "credentials": "xxxx"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "Alibaba provider with a region and a model",
+      "data": {
+        "providers": [
+          {
+            "name": "qwen-us",
+            "provider": "alibaba",
+            "region": "us-east-1",
+            "model": "qwen3.8-flash"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "Region and endpoint together",
+      "data": {
+        "providers": [
+          {
+            "name": "bedrock-proxy",
+            "provider": "bedrock",
+            "region": "us-west-2",
+            "model": "amazon.nova-lite-v1:0",
+            "endpoint": "http://localhost:8080/converse"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "Region without a model",
+      "data": {
+        "providers": [
+          {
+            "name": "bedrock-us",
+            "provider": "bedrock",
+            "region": "us-west-2"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "description": "Region with an empty model",
+      "data": {
+        "providers": [
+          {
+            "name": "bedrock-us",
+            "provider": "bedrock",
+            "region": "us-west-2",
+            "model": ""
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "description": "Region on a provider that does not support it",
+      "data": {
+        "providers": [
+          {
+            "name": "fast-chat",
+            "provider": "openai",
+            "region": "us-west-2",
+            "model": "gpt-5-nano"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "description": "Region with invalid characters",
+      "data": {
+        "providers": [
+          {
+            "name": "bedrock-us",
+            "provider": "bedrock",
+            "region": "US_West_2",
+            "model": "amazon.nova-lite-v1:0"
+          }
+        ]
+      },
+      "valid": false
     }
   ]
 }
