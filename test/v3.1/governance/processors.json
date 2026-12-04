@@ -16,6 +16,7 @@
                         "deny_queue_size": 10,
                         "deny_queue_flush_interval": "2s",
                         "deny_queue_flush_threshold": 5,
+                        "event_recorder": "kafka-events",
                         "rejecter_cache": {
                             "N": 10000000,
                             "P": 1e-8,
@@ -53,6 +54,54 @@
                 ]
             },
             "valid": true
+        },
+        {
+            "description": "Quota with event recorder",
+            "data": {
+                "quotas": [
+                    {
+                        "name": "public_plans",
+                        "connection_name": "shared_redis_pool",
+                        "event_recorder": "kafka-events",
+                        "rules": [
+                            {
+                                "name": "gold",
+                                "limits": [
+                                    {
+                                        "amount": 3,
+                                        "unit": "hour"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Event recorder is not a string",
+            "data": {
+                "quotas": [
+                    {
+                        "name": "public_plans",
+                        "connection_name": "shared_redis_pool",
+                        "event_recorder": true,
+                        "rules": [
+                            {
+                                "name": "gold",
+                                "limits": [
+                                    {
+                                        "amount": 3,
+                                        "unit": "hour"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "valid": false
         }
     ]
 }

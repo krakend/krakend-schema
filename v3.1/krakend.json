@@ -9857,6 +9857,12 @@
                 "description": "When you have a `rejecter_cache`, the size of the buffer (number of events stored) to write in the bloomfilter. It defaults to the number of cores on the machine. This is the maximum number of events that can be stored in memory before being written to the bloom filter. You should not set this value unless you are seeing increased latencies on very high-concurrency scenarios; ask support for help.\n\nSee: https://www.krakend.io/docs/enterprise/governance/quota/",
                 "type": "integer"
               },
+              "event_recorder": {
+                "title": "Event recorder",
+                "description": "The name of a recorder declared in `governance/event-recorders` that publishes the quota increments and the limits reached as events. When the recorder does not exist, KrakenD logs an error and the quota works without events.\n\nSee: https://www.krakend.io/docs/enterprise/governance/quota/#quota-events",
+                "examples": [ "kafka-events" ],
+                "type": "string"
+              },
               "hash_keys": {
                 "description": "Whether to hash the keys used for quota consumption. If you have PII (Personal Identifiable Information) in the keys (like an email), enable this option to `true` to avoid Redis containing clear text keys with PII. This is a setting for privacy, enabling it may affect performance because of the extra hashing, and makes data exploration difficult.\n\nSee: https://www.krakend.io/docs/enterprise/governance/quota/",
                 "default": false,
