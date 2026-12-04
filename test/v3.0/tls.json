@@ -1,0 +1,51 @@
+{
+    "description": "TLS curve preferences",
+    "target": "https://www.krakend.io/schema/v3.0/krakend.json",
+    "tests": [
+        {
+            "description": "Server and client TLS with post-quantum curves",
+            "data": {
+                "version": 4,
+                "tls": {
+                    "keys": [
+                        {
+                            "public_key": "/path/to/cert.pem",
+                            "private_key": "/path/to/key.pem"
+                        }
+                    ],
+                    "curve_preferences": [ 4588, 4587, 4589, 514, 29, 23, 24, 25 ]
+                },
+                "client_tls": {
+                    "curve_preferences": [ 4588, 29, 23 ]
+                }
+            },
+            "valid": true
+        },
+        {
+            "description": "Unknown server curve",
+            "data": {
+                "version": 4,
+                "tls": {
+                    "keys": [
+                        {
+                            "public_key": "/path/to/cert.pem",
+                            "private_key": "/path/to/key.pem"
+                        }
+                    ],
+                    "curve_preferences": [ 4588, 30 ]
+                }
+            },
+            "valid": false
+        },
+        {
+            "description": "Unknown client curve",
+            "data": {
+                "version": 4,
+                "client_tls": {
+                    "curve_preferences": [ 4590 ]
+                }
+            },
+            "valid": false
+        }
+    ]
+}
