@@ -1,0 +1,45 @@
+{
+    "description": "Circuit breakers with event recorders",
+    "target": "https://www.krakend.io/schema/v3.1/backend_extra_config.json",
+    "tests": [
+        {
+            "description": "Circuit breaker with event recorder",
+            "data": {
+                "qos/circuit-breaker": {
+                    "name": "cb-foo",
+                    "interval": 60,
+                    "timeout": 10,
+                    "max_errors": 3,
+                    "event_recorder": "kafka-events"
+                }
+            },
+            "valid": true
+        },
+        {
+            "description": "HTTP circuit breaker with event recorder",
+            "data": {
+                "qos/circuit-breaker/http": {
+                    "name": "cb-foo",
+                    "interval": 60,
+                    "timeout": 10,
+                    "max_errors": 3,
+                    "valid_status_codes": [ 200, 201 ],
+                    "event_recorder": "kafka-events"
+                }
+            },
+            "valid": true
+        },
+        {
+            "description": "Event recorder is not a string",
+            "data": {
+                "qos/circuit-breaker": {
+                    "interval": 60,
+                    "timeout": 10,
+                    "max_errors": 3,
+                    "event_recorder": true
+                }
+            },
+            "valid": false
+        }
+    ]
+}
