@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://www.krakend.io/schema/v3.1/validation/openapi.json",
+  "title": "OpenAPI request validation",
+  "description": "Enterprise only. Validates the request body against the JSON schema of the endpoint's OpenAPI documentation: the `example_schema` or the `ref` to a `components_schemas` entry of the first `request_definition` item with a JSON content type (`application/json` or `*+json`). The endpoint needs `documentation/openapi`, and the service-level `documentation/openapi` when using `ref`. Enabling it without a JSON schema to validate against is a configuration error for the endpoint. Requests with an empty, malformed or invalid body are rejected with a `400` status code and never reach the backends.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+  "type": "object",
+  "properties": {
+    "validate_request": {
+      "title": "Validate request",
+      "description": "Set to `true` to validate the request body against the JSON schema of the `request_definition`. When `false`, the namespace has no effect.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+      "examples": [ true ],
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "patternProperties": {
+    "^[@$_#]": true
+  },
+  "additionalProperties": false
+}

@@ -281,6 +281,11 @@
       "description": "Apply [automatic validations using a JSON Schema](https://www.krakend.io/docs/endpoints/json-schema/) definition before the content passes to the backends. The json schema component allows you to define validation rules on the body, type definition, or even validate the fields' values.",
       "type": "object"
     },
+    "validation/openapi": {
+      "description": "Enterprise only. Validates the request body against the JSON schema documented in the endpoint's `documentation/openapi` `request_definition`.",
+      "$ref": "validation/openapi.json",
+      "type": "object"
+    },
     "validation/response-json-schema": {
       "description": "Enterprise only. Applies a [JSON schema validation to the response](https://www.krakend.io/docs/enterprise/endpoints/response-schema-validator/) before is sent to the end-user or before it’s merged in the endpoint with the rest of the backends.",
       "$ref": "validation/response-json-schema.json",
