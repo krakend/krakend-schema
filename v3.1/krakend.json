@@ -3704,6 +3704,13 @@
       "title": "Proxy option",
       "type": "object",
       "properties": {
+        "escape_url_params": {
+          "title": "Escape the URL parameters",
+          "description": "When `true`, KrakenD escapes every value it injects in the `url_pattern` according to where the value lands: path escaping in the path (`/`, `?`, `#` and `%` are encoded, so `a/b` becomes `a%2Fb`), query string escaping after the `?` (so `&` and `=` can't add parameters), and only letters, digits, `.`, `-` and `_` in a dynamic host (anything else returns a `400`). Enable it when a parameter comes from a value the client can influence, like JWT claims, headers, query strings, or a previous backend response. Values with a `.` or `..` path segment return a `400` with or without this option. When `false`, values are injected as they come.\n\nSee: https://www.krakend.io/docs/backends/#parameters-in-the-url-pattern",
+          "examples": [ true ],
+          "default": false,
+          "type": "boolean"
+        },
         "flatmap_filter": {
           "title": "Flatmap (Array manipulation)",
           "description": "The list of operations to **execute sequentially** (top down). Every operation is defined with an object containing two properties:\n\nSee: https://www.krakend.io/docs/backends/flatmap/",

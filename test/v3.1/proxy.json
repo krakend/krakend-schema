@@ -1,0 +1,35 @@
+{
+  "description": "Backend proxy options test",
+  "target": "https://www.krakend.io/schema/v3.1/proxy.json",
+  "tests": [
+    {
+      "description": "Valid - escape_url_params enabled",
+      "data": {
+        "escape_url_params": true
+      },
+      "valid": true
+    },
+    {
+      "description": "Valid - escape_url_params disabled with shadow",
+      "data": {
+        "escape_url_params": false,
+        "shadow": true
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid - escape_url_params is not a boolean",
+      "data": {
+        "escape_url_params": "true"
+      },
+      "valid": false
+    },
+    {
+      "description": "Invalid - unknown property",
+      "data": {
+        "escape_url_param": true
+      },
+      "valid": false
+    }
+  ]
+}
