@@ -4,6 +4,9 @@
   "title": "Endpoint extra configuration",
   "type": "object",
   "properties": {
+    "ai/governance": {
+      "$ref": "ai/governance.json"
+    },
     "ai/mcp": {
       "description": "Enterprise only. Declares the endpoint as an [MCP server entrypoint](https://www.krakend.io/docs/enterprise/ai-gateway/mcp-server/)",
       "$ref": "ai/mcp_endpoint.json"

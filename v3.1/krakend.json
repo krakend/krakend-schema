@@ -5285,6 +5285,122 @@
         "additionalProperties": false
       }
     },
+    "https://www.krakend.io/schema/v3.1/ai/governance.json": {
+      "$schema": "https://json-schema.org/draft/2019-09/schema",
+      "title": "AI events",
+      "description": "Enterprise only. Records the usage, routing, semantic cache and Prompt Guard events of the AI endpoints, and optionally an audit of their prompts and answers, through an event recorder. At the endpoint level, it replaces the service configuration entirely.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/",
+      "type": "object",
+      "required": [ "event_recorder" ],
+      "properties": {
+        "audit": {
+          "title": "Request audit",
+          "description": "Enables one `ai.request.audit` event per request with the request and response bodies. Its presence enables it, even when empty (`{}`). The audit events contain the prompts and answers as they are, without redaction.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-audit",
+          "type": "object",
+          "properties": {
+            "body": {
+              "title": "Body format",
+              "description": "How the audit records the bodies. `messages` normalizes them to the OpenTelemetry GenAI messages, and records them raw when KrakenD does not recognize the format. `raw` always records the bytes as they are. Any other value logs a warning and uses `messages`.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-audit",
+              "default": "messages",
+              "enum": [ "messages", "raw" ]
+            },
+            "headers": {
+              "title": "Allowed headers",
+              "description": "The request and response headers that the audit event records, case insensitive. Request headers must also be in the `input_headers` of the endpoint. KrakenD never records `Authorization`, `Proxy-Authorization`, `Cookie` and `Set-Cookie`, and logs a warning when you list them. An empty list records no headers.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-audit",
+              "examples": [
+                [ "X-Tenant", "User-Agent" ]
+              ],
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "max_size": {
+              "title": "Max size",
+              "description": "The maximum size in bytes of the request and of the response content in the event, applied to each one separately. Each message and each content part also count 64 bytes. KrakenD cuts the content that exceeds it and flags the event as `truncated`. A value of `0` or lower uses the default.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-audit",
+              "examples": [ 262144, 65536 ],
+              "default": 262144,
+              "type": "integer"
+            }
+          },
+          "patternProperties": {
+            "^[@$_#]": true
+          },
+          "additionalProperties": false
+        },
+        "consumer": {
+          "title": "Consumer",
+          "description": "Where KrakenD reads the identity of the consumer (a team, a tenant, an application or a user) that it copies to every event as `consumer`.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-id-consumer-and-conversation",
+          "type": "object",
+          "properties": {
+            "header": {
+              "title": "Consumer header",
+              "description": "The request header holding the consumer, case insensitive. KrakenD copies its first value, cut to 128 bytes. The header must be in the `input_headers` of the endpoint. When empty or missing in the request, the events have `consumer` set to `null`.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-id-consumer-and-conversation",
+              "examples": [ "X-Consumer" ],
+              "default": "",
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^[@$_#]": true
+          },
+          "additionalProperties": false
+        },
+        "conversation": {
+          "title": "Conversation",
+          "description": "Where KrakenD reads the ID of the conversation or agent run that it copies to every event as `conversation_id`.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-id-consumer-and-conversation",
+          "type": "object",
+          "properties": {
+            "header": {
+              "title": "Conversation header",
+              "description": "The request header holding the conversation ID, case insensitive. KrakenD copies its first value, cut to 128 bytes. The header must be in the `input_headers` of the endpoint. When empty or missing in the request, the events have `conversation_id` set to `null`.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-id-consumer-and-conversation",
+              "examples": [ "X-Conversation-Id" ],
+              "default": "",
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^[@$_#]": true
+          },
+          "additionalProperties": false
+        },
+        "event_recorder": {
+          "title": "Event recorder",
+          "description": "The name of a recorder declared in `governance/event-recorders` that publishes the AI events. When it is empty or the recorder does not exist, KrakenD logs an error and the endpoint works without AI events.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/",
+          "examples": [ "kafka-events" ],
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request ID",
+          "description": "The headers that carry the request ID shared by all the events of a request.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-id-consumer-and-conversation",
+          "type": "object",
+          "properties": {
+            "input_header": {
+              "title": "Input header",
+              "description": "The request header with an ID to reuse, case insensitive. KrakenD accepts values of 1 to 128 characters of letters, digits, `.`, `_`, `:` and `-`, and generates a UUIDv7 otherwise. The header must be in the `input_headers` of the endpoint. When empty, KrakenD always generates the ID.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-id-consumer-and-conversation",
+              "examples": [ "X-Request-Id" ],
+              "default": "",
+              "type": "string"
+            },
+            "output_header": {
+              "title": "Output header",
+              "description": "The response header that returns the request ID to the client. When empty, the response has no request ID header.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/#request-id-consumer-and-conversation",
+              "examples": [ "X-Request-Id" ],
+              "default": "",
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^[@$_#]": true
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^[@$_#]": true
+      },
+      "additionalProperties": false
+    },
     "https://www.krakend.io/schema/v3.1/ai/mcp_endpoint.json": {
       "$schema": "https://json-schema.org/draft/2019-09/schema",
       "title": "MCP endpoint",
@@ -7597,6 +7713,9 @@
       "title": "Endpoint extra configuration",
       "type": "object",
       "properties": {
+        "ai/governance": {
+          "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1ai~1governance.json"
+        },
         "ai/mcp": {
           "description": "Enterprise only. Declares the endpoint as an [MCP server entrypoint](https://www.krakend.io/docs/enterprise/ai-gateway/mcp-server/)",
           "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1ai~1mcp_endpoint.json"
@@ -12090,6 +12209,9 @@
           "title": "AI Router Gates and Classifiers",
           "description": "Enterprise only. Declares once, at the service level, the gates and classifiers that the `ai/router` of any backend can reference by `name`.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-router/",
           "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1ai~1classifiers.json"
+        },
+        "ai/governance": {
+          "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1ai~1governance.json"
         },
         "ai/mcp": {
           "$ref": "#/$defs/https:~1~1www.krakend.io~1schema~1v3.1~1ai~1mcp.json"
