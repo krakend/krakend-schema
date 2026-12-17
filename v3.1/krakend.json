@@ -391,11 +391,7 @@
                 "model": {
                   "title": "Model Name",
                   "description": "The name of the Anthropic model you want to use.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/anthropic/",
-                  "examples": [
-                    "claude-haiku-4-5",
-                    "claude-sonnet-5-5",
-                    "claude-opus-5-5"
-                  ],
+                  "examples": [ "claude-haiku-4-5", "claude-sonnet-5-5", "claude-opus-5-5" ],
                   "type": "string"
                 },
                 "stop_sequences": {
@@ -1068,11 +1064,7 @@
           "type": "array",
           "items": {
             "description": "A request field whose value is used to distinguish cache entries.",
-            "examples": [
-              "req_params.Ids",
-              "req_headers.x-user",
-              "req_query_string.user"
-            ],
+            "examples": [ "req_params.Ids", "req_headers.x-user", "req_query_string.user" ],
             "type": "string"
           }
         },
@@ -1187,9 +1179,7 @@
         "token_url": {
           "title": "Token URL",
           "description": "The endpoint URL where the negotiation of the token happens\n\nSee: https://www.krakend.io/docs/authorization/client-credentials/",
-          "examples": [
-            "https://your.custom.identity.service.tld/token_endpoint"
-          ],
+          "examples": [ "https://your.custom.identity.service.tld/token_endpoint" ],
           "type": "string",
           "@sensitive": 1
         }
@@ -1581,9 +1571,7 @@
         "query": {
           "title": "Query",
           "description": "An inline GraphQL query you want to send to the server. Use this attribute for simple and inline queries, use `query_path` instead for larger queries. Use escaping when needed.\n\nSee: https://www.krakend.io/docs/backends/graphql/",
-          "examples": [
-            "{ \n find_follower(func: uid(\"0x3\")) {\n name \n }\n }"
-          ],
+          "examples": [ "{ \n find_follower(func: uid(\"0x3\")) {\n name \n }\n }" ],
           "type": "string",
           "@sensitive": 7
         },
@@ -4367,13 +4355,7 @@
                 "strategy": {
                   "title": "Strategy",
                   "description": "One of the supported strategies\n\nSee: https://www.krakend.io/docs/endpoints/static-proxy/",
-                  "enum": [
-                    "always",
-                    "success",
-                    "complete",
-                    "errored",
-                    "incomplete"
-                  ]
+                  "enum": [ "always", "success", "complete", "errored", "incomplete" ]
                 }
               },
               "patternProperties": {
@@ -5754,9 +5736,7 @@
         "description": {
           "title": "Endpoint description",
           "description": "A detailed explanation of what the endpoint does, supporting [CommonMark](https://commonmark.org/help/) syntax. Use `summary` for a short version.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
-          "examples": [
-            "Lists all users in the system, paginated in blocks of 50 users"
-          ],
+          "examples": [ "Lists all users in the system, paginated in blocks of 50 users" ],
           "type": "string"
         },
         "audience": {
@@ -5826,9 +5806,7 @@
               "description": {
                 "title": "Description",
                 "description": "The description of the header.",
-                "examples": [
-                  "The Content-Type sets the encoding of the request"
-                ],
+                "examples": [ "The Content-Type sets the encoding of the request" ],
                 "type": "string"
               },
               "type": {
@@ -5958,6 +5936,14 @@
                 "additionalProperties": {
                   "title": "Example",
                   "type": "object",
+                  "oneOf": [
+                    {
+                      "required": [ "value" ]
+                    },
+                    {
+                      "required": [ "externalValue" ]
+                    }
+                  ],
                   "properties": {
                     "summary": {
                       "title": "Summary",
@@ -6029,12 +6015,52 @@
               },
               "examples": {
                 "title": "Examples",
-                "description": "Multiple example values for this parameter, where each key is the name of the example.",
-                "type": "object",
-                "patternProperties": {
-                  "^.*$": {
-                    "type": [ "string", "number", "boolean", "array", "object" ]
+                "description": "Multiple examples for this parameter, where each key is the name of the example and each value an OpenAPI Example Object with `summary`, `description`, and `value` or `externalValue`.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+                "examples": [
+                  {
+                    "first": {
+                      "summary": "A sample value",
+                      "value": "foo"
+                    }
                   }
+                ],
+                "type": "object",
+                "additionalProperties": {
+                  "title": "Example",
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "required": [ "value" ]
+                    },
+                    {
+                      "required": [ "externalValue" ]
+                    }
+                  ],
+                  "properties": {
+                    "summary": {
+                      "title": "Summary",
+                      "description": "A short description of the example.",
+                      "type": "string"
+                    },
+                    "description": {
+                      "title": "Description",
+                      "description": "A long description of the example.",
+                      "type": "string"
+                    },
+                    "value": {
+                      "title": "Value",
+                      "description": "The example value."
+                    },
+                    "externalValue": {
+                      "title": "External value",
+                      "description": "A URL that points to the example value.",
+                      "type": "string"
+                    }
+                  },
+                  "patternProperties": {
+                    "^x-": true
+                  },
+                  "additionalProperties": false
                 }
               },
               "type": {
@@ -6099,8 +6125,8 @@
               },
               "format": {
                 "title": "Format",
-                "description": "The extending format for the previously defined type. If the type is `number` or `string`, you can apply one of the available formats. The linter does not check that the format matches the type.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
-                "enum": [
+                "description": "The extending format for the previously defined type, e.g., `uuid` or `email`. The value is passed as is to the generated spec.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+                "examples": [
                   "int32",
                   "int64",
                   "float",
@@ -6109,8 +6135,9 @@
                   "date-time",
                   "byte",
                   "uuid",
-                  ""
-                ]
+                  "email"
+                ],
+                "type": "string"
               },
               "required": {
                 "title": "Required",
@@ -6231,8 +6258,8 @@
               },
               "format": {
                 "title": "Format",
-                "description": "The extending format for the previously defined type. If the type is `number` or `string`, you can apply one of the available formats. The linter does not check that the format matches the type.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
-                "enum": [
+                "description": "The extending format for the previously defined type, e.g., `uuid` or `email`. The value is passed as is to the generated spec.\n\nSee: https://www.krakend.io/docs/enterprise/developer/openapi/",
+                "examples": [
                   "int32",
                   "int64",
                   "float",
@@ -6241,8 +6268,9 @@
                   "date-time",
                   "byte",
                   "uuid",
-                  ""
-                ]
+                  "email"
+                ],
+                "type": "string"
               },
               "required": {
                 "title": "Required",
@@ -6295,6 +6323,14 @@
                 "additionalProperties": {
                   "title": "Example",
                   "type": "object",
+                  "oneOf": [
+                    {
+                      "required": [ "value" ]
+                    },
+                    {
+                      "required": [ "externalValue" ]
+                    }
+                  ],
                   "properties": {
                     "summary": {
                       "title": "Summary",
@@ -6714,13 +6750,7 @@
             "title": "Operation",
             "description": "Defines a single extraction rule that reads a field from the request body and writes it to a header or query string parameter.\n\nSee: https://www.krakend.io/docs/enterprise/endpoints/request-body-extractor/",
             "type": "object",
-            "required": [
-              "type",
-              "strategy",
-              "expression",
-              "target",
-              "on_conflict"
-            ],
+            "required": [ "type", "strategy", "expression", "target", "on_conflict" ],
             "properties": {
               "type": {
                 "title": "Type",
@@ -6953,11 +6983,7 @@
               "tier_value": {
                 "title": "Tier value",
                 "description": "The tier value. When you use `literal`, it is the tier name. When you use `policy`, it is the expression you want to evaluate to determine if the user matches this tier or not (see security policies for syntax).\n\nSee: https://www.krakend.io/docs/enterprise/docs/enterprise/service-settings/tiered-rate-limit/",
-                "examples": [
-                  "gold",
-                  "silver",
-                  "value.matches('User-[a-zA-Z]+')"
-                ],
+                "examples": [ "gold", "silver", "value.matches('User-[a-zA-Z]+')" ],
                 "default": "",
                 "type": "string"
               },
@@ -7063,15 +7089,7 @@
           "default": [ "GET", "HEAD", "POST" ],
           "type": "array",
           "items": {
-            "enum": [
-              "GET",
-              "HEAD",
-              "POST",
-              "PUT",
-              "PATCH",
-              "DELETE",
-              "OPTIONS"
-            ]
+            "enum": [ "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS" ]
           }
         },
         "allow_origins": {
@@ -7969,13 +7987,7 @@
                 "strategy": {
                   "title": "Strategy",
                   "description": "One of the supported strategies\n\nSee: https://www.krakend.io/docs/endpoints/static-proxy/",
-                  "enum": [
-                    "always",
-                    "success",
-                    "complete",
-                    "errored",
-                    "incomplete"
-                  ]
+                  "enum": [ "always", "success", "complete", "errored", "incomplete" ]
                 }
               },
               "patternProperties": {
@@ -9325,9 +9337,7 @@
               "model_path": {
                 "title": "Model Path",
                 "description": "The path to the model files",
-                "examples": [
-                  "/etc/krakend/models/sentence-transformers_all-MiniLM-L6-v2"
-                ],
+                "examples": [ "/etc/krakend/models/sentence-transformers_all-MiniLM-L6-v2" ],
                 "type": "string",
                 "@sensitive": 7
               },
@@ -11141,14 +11151,7 @@
           "title": "Access log format",
           "description": "Enterprise only. Enable a formatter for the access log. You can write your own pattern using the `custom` value, or you can use one of the predefined ones.\n\nSee: https://www.krakend.io/docs/logging/",
           "default": "",
-          "enum": [
-            "",
-            "default",
-            "httpdCommon",
-            "httpdCombined",
-            "json",
-            "custom"
-          ]
+          "enum": [ "", "default", "httpdCommon", "httpdCombined", "json", "custom" ]
         },
         "access_log_missing_key_marker": {
           "title": "Access log format missing key",
@@ -12212,15 +12215,7 @@
               "items": {
                 "title": "Object in array",
                 "description": "See: https://www.krakend.io",
-                "enum": [
-                  "GET",
-                  "HEAD",
-                  "POST",
-                  "PUT",
-                  "PATCH",
-                  "DELETE",
-                  "OPTIONS"
-                ]
+                "enum": [ "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS" ]
               }
             },
             "allow_origins": {

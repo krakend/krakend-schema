@@ -153,6 +153,90 @@
             "valid": false
         },
         {
+            "description": "Param and query formats not in the common list",
+            "data": {
+                "param_definition": [
+                    {
+                        "name": "id",
+                        "type": "string",
+                        "format": "email"
+                    }
+                ],
+                "query_definition": [
+                    {
+                        "name": "site",
+                        "type": "string",
+                        "format": "uri"
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Param examples with Example Objects",
+            "data": {
+                "param_definition": [
+                    {
+                        "name": "id",
+                        "examples": {
+                            "one": {
+                                "summary": "A user id",
+                                "value": "7d3e"
+                            }
+                        }
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Param examples with a raw value",
+            "data": {
+                "param_definition": [
+                    {
+                        "name": "id",
+                        "examples": {
+                            "one": "7d3e"
+                        }
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Header example with both value and externalValue",
+            "data": {
+                "header_definition": [
+                    {
+                        "name": "X-Trace",
+                        "examples": {
+                            "one": {
+                                "value": "7d3e",
+                                "externalValue": "https://example.com/trace.txt"
+                            }
+                        }
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
+            "description": "Query example with neither value nor externalValue",
+            "data": {
+                "query_definition": [
+                    {
+                        "name": "page",
+                        "examples": {
+                            "first": {
+                                "summary": "First page"
+                            }
+                        }
+                    }
+                ]
+            },
+            "valid": false
+        },
+        {
             "description": "Unknown type",
             "data": {
                 "query_definition": [
