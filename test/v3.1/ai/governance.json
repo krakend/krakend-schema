@@ -1,0 +1,87 @@
+{
+    "description": "AI events",
+    "target": "https://www.krakend.io/schema/v3.1/ai/governance.json",
+    "tests": [
+        {
+            "description": "All fields",
+            "data": {
+                "event_recorder": "ai-events",
+                "request_id": {
+                    "input_header": "X-Request-Id",
+                    "output_header": "X-Request-Id"
+                },
+                "consumer": {
+                    "header": "X-Consumer"
+                },
+                "conversation": {
+                    "header": "X-Conversation-Id"
+                },
+                "audit": {
+                    "body": "raw",
+                    "max_size": 65536,
+                    "headers": [ "X-Tenant" ]
+                }
+            },
+            "valid": true
+        },
+        {
+            "description": "Recorder only",
+            "data": {
+                "event_recorder": "ai-events"
+            },
+            "valid": true
+        },
+        {
+            "description": "Empty audit",
+            "data": {
+                "event_recorder": "ai-events",
+                "audit": {}
+            },
+            "valid": true
+        },
+        {
+            "description": "Missing event_recorder",
+            "data": {
+                "audit": {}
+            },
+            "valid": false
+        },
+        {
+            "description": "Empty event_recorder",
+            "data": {
+                "event_recorder": ""
+            },
+            "valid": false
+        },
+        {
+            "description": "Unknown audit body",
+            "data": {
+                "event_recorder": "ai-events",
+                "audit": {
+                    "body": "json"
+                }
+            },
+            "valid": false
+        },
+        {
+            "description": "Unknown attribute",
+            "data": {
+                "event_recorder": "ai-events",
+                "request_id": {
+                    "header": "X-Request-Id"
+                }
+            },
+            "valid": false
+        },
+        {
+            "description": "Max size as a string",
+            "data": {
+                "event_recorder": "ai-events",
+                "audit": {
+                    "max_size": "256kb"
+                }
+            },
+            "valid": false
+        }
+    ]
+}
