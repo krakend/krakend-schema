@@ -82,7 +82,8 @@
       "title": "Event recorder",
       "description": "The name of a recorder declared in `governance/event-recorders` that publishes the AI events. When it is empty or the recorder does not exist, KrakenD logs an error and the endpoint works without AI events.\n\nSee: https://www.krakend.io/docs/enterprise/ai-gateway/ai-events/",
       "examples": [ "kafka-events" ],
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "request_id": {
       "title": "Request ID",

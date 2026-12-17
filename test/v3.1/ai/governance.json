@@ -47,6 +47,13 @@
             "valid": false
         },
         {
+            "description": "Empty event_recorder",
+            "data": {
+                "event_recorder": ""
+            },
+            "valid": false
+        },
+        {
             "description": "Unknown audit body",
             "data": {
                 "event_recorder": "ai-events",
