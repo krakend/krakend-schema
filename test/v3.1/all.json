@@ -583,6 +583,9 @@
                                 ],
                                 "client_max_rate": 0.3
                             },
+                            "validation/openapi": {
+                                "validate_request": true
+                            },
                             "documentation/openapi": {
                                 "description": "Very long description of what this endpoint does",
                                 "query_definition": [
