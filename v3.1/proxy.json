@@ -17,6 +17,13 @@
       "$ref": "proxy/flatmap.json",
       "type": "array"
     },
+    "reject_backslash_dot_segments": {
+      "title": "Reject backslash dot segments",
+      "description": "When `true`, the check that rejects `.` and `..` segments in the values injected in the path of the `url_pattern` also treats a backslash (`\\` or `%5C`) as a path separator, so values like `..\\admin` return a `400`. Enable it when the backend treats backslashes as slashes, like IIS and ASP.NET applications do. Works with or without `escape_url_params`.\n\nSee: https://www.krakend.io/docs/backends/#parameters-in-the-url-pattern",
+      "examples": [ true ],
+      "default": false,
+      "type": "boolean"
+    },
     "shadow": {
       "title": "Traffic shadowing or mirroring",
       "description": "Mark this backend as a shadow backend. Sending copies of the traffic but ignore its responses.\n\nSee: https://www.krakend.io/docs/backends/shadow-backends/",

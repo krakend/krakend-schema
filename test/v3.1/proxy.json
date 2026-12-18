@@ -18,6 +18,21 @@
       "valid": true
     },
     {
+      "description": "Valid - reject_backslash_dot_segments enabled with escape_url_params",
+      "data": {
+        "reject_backslash_dot_segments": true,
+        "escape_url_params": true
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid - reject_backslash_dot_segments is not a boolean",
+      "data": {
+        "reject_backslash_dot_segments": "true"
+      },
+      "valid": false
+    },
+    {
       "description": "Invalid - escape_url_params is not a boolean",
       "data": {
         "escape_url_params": "true"
