@@ -84,7 +84,7 @@
     },
     "encoding": {
       "title": "Backend Encoding",
-      "description": "Defines your [needed encoding](https://www.krakend.io/docs/backends/supported-encodings/) to set how to parse the response. Defaults to the value of its endpoint's `encoding`, or to `json` if not defined anywhere else. Notice that `fast-json`, `yaml`, and the streaming encodings (`streaming`, `sse`, `ndjson`, and `eventstream`) are for Enterprise only. When the `output_encoding` of the endpoint is a streaming encoding, set the format that your upstream sends, which can differ from the `output_encoding`. For example, an `sse` backend in an `ndjson` endpoint.\n\nSee: https://www.krakend.io/docs/backends/supported-encodings/",
+      "description": "Defines your [needed encoding](https://www.krakend.io/docs/backends/supported-encodings/) to set how to parse the response. Defaults to `json`, or to the `output_encoding` of the endpoint when that is `no-op` or a streaming encoding. Notice that `fast-json`, `yaml`, and the streaming encodings (`streaming`, `sse`, `ndjson`, and `eventstream`) are for Enterprise only. With a streaming `output_encoding`, set the format that your upstream sends, which can differ from the `output_encoding`. For example, an `sse` backend in an `ndjson` endpoint.\n\nSee: https://www.krakend.io/docs/backends/supported-encodings/",
       "default": "json",
       "enum": [
         "json",
