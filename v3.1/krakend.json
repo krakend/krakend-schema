@@ -4462,7 +4462,7 @@
         },
         "output_encoding": {
           "title": "Output encoding",
-          "description": "The gateway can work with several content types, even allowing your clients to choose how to consume the content. See the [supported encodings](https://www.krakend.io/docs/endpoints/content-types/)",
+          "description": "The gateway can work with several content types, even allowing your clients to choose how to consume the content. Defaults to `json`, or to the `encoding` of the backend that contains the workflow when that is `no-op` or a streaming encoding. See the [supported encodings](https://www.krakend.io/docs/endpoints/content-types/)",
           "default": "json",
           "enum": [
             "json",
@@ -4472,7 +4472,11 @@
             "xml",
             "negotiate",
             "string",
-            "no-op"
+            "no-op",
+            "streaming",
+            "sse",
+            "ndjson",
+            "eventstream"
           ]
         },
         "timeout": {
@@ -4910,7 +4914,7 @@
         },
         "encoding": {
           "title": "Backend Encoding",
-          "description": "Defines your [needed encoding](https://www.krakend.io/docs/backends/supported-encodings/) to set how to parse the response. Defaults to the value of its endpoint's `encoding`, or to `json` if not defined anywhere else. Notice that `fast-json` and `yaml` are for Enterprise only.\n\nSee: https://www.krakend.io/docs/backends/supported-encodings/",
+          "description": "Defines your [needed encoding](https://www.krakend.io/docs/backends/supported-encodings/) to set how to parse the response. Defaults to `json`, or to the `output_encoding` of the endpoint when that is `no-op` or a streaming encoding. Notice that `fast-json`, `yaml`, and the streaming encodings (`streaming`, `sse`, `ndjson`, and `eventstream`) are for Enterprise only. With a streaming `output_encoding`, set the format that your upstream sends, which can differ from the `output_encoding`. For example, an `sse` backend in an `ndjson` endpoint.\n\nSee: https://www.krakend.io/docs/backends/supported-encodings/",
           "default": "json",
           "enum": [
             "json",
@@ -4920,7 +4924,11 @@
             "rss",
             "string",
             "no-op",
-            "yaml"
+            "yaml",
+            "streaming",
+            "sse",
+            "ndjson",
+            "eventstream"
           ]
         },
         "extra_config": {

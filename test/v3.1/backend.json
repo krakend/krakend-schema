@@ -206,6 +206,46 @@
                 }
             },
             "valid": false
+        },
+        {
+            "description": "Backend with the streaming encoding",
+            "data": {
+                "url_pattern": "/stream",
+                "encoding": "streaming"
+            },
+            "valid": true
+        },
+        {
+            "description": "Backend with the sse encoding",
+            "data": {
+                "url_pattern": "/stream",
+                "encoding": "sse"
+            },
+            "valid": true
+        },
+        {
+            "description": "Backend with the ndjson encoding",
+            "data": {
+                "url_pattern": "/stream",
+                "encoding": "ndjson"
+            },
+            "valid": true
+        },
+        {
+            "description": "Backend with the eventstream encoding",
+            "data": {
+                "url_pattern": "/stream",
+                "encoding": "eventstream"
+            },
+            "valid": true
+        },
+        {
+            "description": "Backend with an unknown streaming encoding",
+            "data": {
+                "url_pattern": "/stream",
+                "encoding": "jsonl"
+            },
+            "valid": false
         }
     ]
 }

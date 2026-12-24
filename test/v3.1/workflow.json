@@ -85,6 +85,171 @@
                 }]
             },
             "valid": true
+        },
+        {
+            "description": "Workflow with the streaming output_encoding",
+            "data": {
+                "version": 4,
+                "endpoints": [
+                    {
+                        "endpoint": "/stream",
+                        "output_encoding": "streaming",
+                        "backend": [
+                            {
+                                "url_pattern": "/__flow",
+                                "extra_config": {
+                                    "workflow": {
+                                        "endpoint": "/__nested",
+                                        "output_encoding": "streaming",
+                                        "backend": [
+                                            {
+                                                "host": [
+                                                    "http://example.com"
+                                                ],
+                                                "url_pattern": "/stream",
+                                                "encoding": "sse"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Workflow with the sse output_encoding",
+            "data": {
+                "version": 4,
+                "endpoints": [
+                    {
+                        "endpoint": "/stream",
+                        "output_encoding": "streaming",
+                        "backend": [
+                            {
+                                "url_pattern": "/__flow",
+                                "extra_config": {
+                                    "workflow": {
+                                        "endpoint": "/__nested",
+                                        "output_encoding": "sse",
+                                        "backend": [
+                                            {
+                                                "host": [
+                                                    "http://example.com"
+                                                ],
+                                                "url_pattern": "/stream",
+                                                "encoding": "sse"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Workflow with the ndjson output_encoding",
+            "data": {
+                "version": 4,
+                "endpoints": [
+                    {
+                        "endpoint": "/stream",
+                        "output_encoding": "streaming",
+                        "backend": [
+                            {
+                                "url_pattern": "/__flow",
+                                "extra_config": {
+                                    "workflow": {
+                                        "endpoint": "/__nested",
+                                        "output_encoding": "ndjson",
+                                        "backend": [
+                                            {
+                                                "host": [
+                                                    "http://example.com"
+                                                ],
+                                                "url_pattern": "/stream",
+                                                "encoding": "sse"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Workflow with the eventstream output_encoding",
+            "data": {
+                "version": 4,
+                "endpoints": [
+                    {
+                        "endpoint": "/stream",
+                        "output_encoding": "streaming",
+                        "backend": [
+                            {
+                                "url_pattern": "/__flow",
+                                "extra_config": {
+                                    "workflow": {
+                                        "endpoint": "/__nested",
+                                        "output_encoding": "eventstream",
+                                        "backend": [
+                                            {
+                                                "host": [
+                                                    "http://example.com"
+                                                ],
+                                                "url_pattern": "/stream",
+                                                "encoding": "sse"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "valid": true
+        },
+        {
+            "description": "Workflow with an unknown streaming output_encoding",
+            "data": {
+                "version": 4,
+                "endpoints": [
+                    {
+                        "endpoint": "/stream",
+                        "output_encoding": "streaming",
+                        "backend": [
+                            {
+                                "url_pattern": "/__flow",
+                                "extra_config": {
+                                    "workflow": {
+                                        "endpoint": "/__nested",
+                                        "output_encoding": "jsonl",
+                                        "backend": [
+                                            {
+                                                "host": [
+                                                    "http://example.com"
+                                                ],
+                                                "url_pattern": "/stream",
+                                                "encoding": "sse"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "valid": false
         }
     ]
 }
