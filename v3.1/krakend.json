@@ -4462,7 +4462,7 @@
         },
         "output_encoding": {
           "title": "Output encoding",
-          "description": "The gateway can work with several content types, even allowing your clients to choose how to consume the content. See the [supported encodings](https://www.krakend.io/docs/endpoints/content-types/)",
+          "description": "The gateway can work with several content types, even allowing your clients to choose how to consume the content. Defaults to `json`, or to the `encoding` of the backend that contains the workflow when that is `no-op` or a streaming encoding. See the [supported encodings](https://www.krakend.io/docs/endpoints/content-types/)",
           "default": "json",
           "enum": [
             "json",
